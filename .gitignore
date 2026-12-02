@@ -1,0 +1,23 @@
+# Sensitive runtime artifacts
+backups/
+logs/
+reports/
+.env
+.env.*
+!.env.example
+*.cfg
+*.log
+*.version.txt
+known_hosts*
+devices.local.yaml
+# Python and editor artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

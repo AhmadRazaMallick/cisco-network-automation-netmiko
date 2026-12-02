@@ -1,0 +1,45 @@
+! Synthetic demo configuration - NOT deployable
+hostname SW-CORE-L3
+!
+no ip http server
+ip ssh version 2
+!
+ip routing
+vlan 10
+ name STAFF
+vlan 99
+ name MANAGEMENT
+vlan 100
+ name ROUTED_TRANSIT
+interface GigabitEthernet0/1
+ description ACCESS_SWITCH_TRUNK
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,99
+interface GigabitEthernet0/2
+ description EDGE_ROUTER_TRUNK
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,100
+interface Vlan10
+ ip address 10.10.10.2 255.255.255.0
+ standby 10 ip 10.10.10.1
+ standby 10 priority 110
+ standby 10 preempt
+interface Vlan99
+ ip address 192.0.2.10 255.255.255.0
+interface Vlan100
+ ip address 10.0.100.1 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf 1 area 0
+router ospf 1
+ router-id 10.255.0.10
+ passive-interface default
+ no passive-interface Vlan100
+ network 10.10.10.0 0.0.0.255 area 0
+ network 192.0.2.0 0.0.0.255 area 0
+!
+line vty 0 4
+ transport input ssh
+!
+end

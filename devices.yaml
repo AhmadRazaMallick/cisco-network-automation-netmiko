@@ -1,0 +1,38 @@
+# Documentation-only management IPs (RFC 5737). Replace in devices.local.yaml.
+# An empty OSPF/HSRP list means that protocol is not expected on this device.
+# Monitored interfaces must be up/up; unused interfaces are counted, not alerted.
+devices:
+  - name: SW-CORE-L3
+    ip: 192.0.2.10
+    device_type: cisco_ios
+    role: core-switch
+    site: HQ
+    monitored_interfaces: [Vlan10, Vlan99, Vlan100, GigabitEthernet0/1, GigabitEthernet0/2]
+    ospf_full_neighbors: [10.255.0.1]
+    hsrp_groups:
+      - {interface: Vlan10, group: 10}
+  - name: SW-ACCESS-1
+    ip: 192.0.2.11
+    device_type: cisco_ios
+    role: access-switch
+    site: HQ
+    monitored_interfaces: [Vlan99, GigabitEthernet0/1]
+    ospf_full_neighbors: []
+    hsrp_groups: []
+  - name: R1-EDGE
+    ip: 192.0.2.21
+    device_type: cisco_ios
+    role: edge-router
+    site: HQ
+    monitored_interfaces: [GigabitEthernet0/0.10, GigabitEthernet0/0.100, GigabitEthernet0/1]
+    ospf_full_neighbors: [10.255.0.10, 10.255.0.2]
+    hsrp_groups:
+      - {interface: GigabitEthernet0/0.10, group: 10}
+  - name: R2-BRANCH
+    ip: 192.0.2.22
+    device_type: cisco_ios
+    role: branch-router
+    site: BRANCH
+    monitored_interfaces: [GigabitEthernet0/0, GigabitEthernet0/1]
+    ospf_full_neighbors: [10.255.0.1]
+    hsrp_groups: []

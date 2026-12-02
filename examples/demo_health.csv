@@ -1,0 +1,5 @@
+timestamp,mode,device,ip,role,site,status,cpu_5sec_pct,cpu_1min_pct,cpu_5min_pct,processor_memory_pct,interfaces_up,interfaces_down,interfaces_admin_down,monitored_interfaces_failed,ospf_full_count,ospf_status,hsrp_group_count,hsrp_status,issues
+2026-12-02T11:10:14+00:00,DEMO,SW-CORE-L3,192.0.2.10,core-switch,HQ,OK,12,10,9,48.0,5,1,0,,1,OK,1,OK,
+2026-12-02T11:10:14+00:00,DEMO,SW-ACCESS-1,192.0.2.11,access-switch,HQ,OK,8,6,5,41.0,3,1,1,,0,N/A,0,N/A,
+2026-12-02T11:10:14+00:00,DEMO,R1-EDGE,192.0.2.21,edge-router,HQ,WARN,19,17,15,57.0,5,0,0,,1,WARN,1,OK,Expected OSPF neighbor 10.255.0.2 not FULL | OSPF neighbor 10.255.0.2: EXSTART
+2026-12-02T11:10:14+00:00,DEMO,R2-BRANCH,192.0.2.22,branch-router,BRANCH,WARN,88,85,83,86.0,2,1,0,GigabitEthernet0/0,0,WARN,0,N/A,CPU 5-min 83% >= 80% | Processor memory 86.0% >= 80% | Required interface GigabitEthernet0/0: up/down | Expected OSPF neighbor 10.255.0.1 not FULL | OSPF neighbor 10.255.0.1: EXSTART

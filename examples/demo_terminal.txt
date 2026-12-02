@@ -1,0 +1,27 @@
+DEMO | Cisco configuration backup | 4 devices
+Device       IP          Status  Backup / detail                            
+-----------  ----------  ------  -------------------------------------------
+SW-CORE-L3   192.0.2.10  OK      SW-CORE-L3_20261202_111013_763022_demo.cfg
+SW-ACCESS-1  192.0.2.11  OK      SW-ACCESS-1_20261202_111013_763022_demo.cfg
+R1-EDGE      192.0.2.21  OK      R1-EDGE_20261202_111013_763022_demo.cfg
+R2-BRANCH    192.0.2.22  OK      R2-BRANCH_20261202_111013_763022_demo.cfg
+Completed: 4/4 successful
+Backups: <demo-output-dir>/backups/2026-12-02
+Log: <demo-output-dir>/logs/automation.log
+
+Backup exit code: 0
+
+DEMO | NOC health check | 4 devices
+Device       Status  CPU 5m  Memory  OSPF  HSRP
+-----------  ------  ------  ------  ----  ----
+SW-CORE-L3   OK      9%      48.0%   OK    OK
+SW-ACCESS-1  OK      5%      41.0%   N/A   N/A
+R1-EDGE      WARN    15%     57.0%   WARN  OK
+R2-BRANCH    WARN    83%     86.0%   WARN  N/A
+R1-EDGE: Expected OSPF neighbor 10.255.0.2 not FULL | OSPF neighbor 10.255.0.2: EXSTART
+R2-BRANCH: CPU 5-min 83% >= 80% | Processor memory 86.0% >= 80% | Required interface GigabitEthernet0/0: up/down | Expected OSPF neighbor 10.255.0.1 not FULL | OSPF neighbor 10.255.0.1: EXSTART
+OK: 2 | WARN: 2 | UNKNOWN: 0 | ERROR: 0
+Report: <demo-output-dir>/reports/noc_health_2026-12-02.csv
+Log: <demo-output-dir>/logs/automation.log
+
+Health exit code: 1 (expected for simulated warnings)
